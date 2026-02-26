@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>サモナー検索</title>
+    <style>
+        body{
+            background-color:#1c2430;
+            color: #ffffff;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background-color: #2b3a4a;
+            color: white;
+        }
+
+        input[type="submit"] {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background-color: #3ea6ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2f8de0;
+        }
+    </style>
+</head>    
+<body>
+    <h1>サモナー検索</h1>
+    <form action="/result" method="get">
+        <label for="name">サモナー名:</label>
+        <input type="text" id="name" name="name" placeholder="サモナー名" required><br><br>
+
+        <label for="tag">タグ:</label>
+        <input type="text" id="tag" name="tag" placeholder="JP1" required><br><br>
+
+        <input type="submit" value="検索">
+
+    </form> 
+</body>
+</html>

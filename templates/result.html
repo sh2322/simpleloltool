@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>結果</title>
+  <style>
+    body {
+      background-color: #1c2430;  
+      color: #ffffff;             
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 800px;
+      margin: 30px auto;
+    }
+
+    .card {
+      background: #1c2430;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .summary-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+   .win {background-color: #2b3a4a;border-left: 5px solid blue;}
+   .lose {background-color: #46313a;border-left: 5px solid red;}
+
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      align-items: center;
+    }
+
+    .match-row span {margin: 0 4px;}
+
+    .champion {display: flex;align-items: center;gap: 8px;}
+
+    .champion img {width: 40px;height: 40px;border-radius: 6px;}
+
+    .win-text {
+      color: blue;   
+      font-weight: bold;
+    }
+
+    .lose-text {
+      color: red;   
+      font-weight: bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  
+  {% if error %}
+    <p style="color:red">{{ error }}</p>
+  {% endif %}
+
+  <div class="card summary-grid">
+
+  <div class="summary-left">
+    <h2>{{ name }}#{{ tag }}</h2>
+    <h4 class="sub-title">直近20試合</h4>
+
+    <p>勝利数: {{ total_wins }}</p>
+    <p>勝率: {{ winrate }}%</p>
+    <p>平均KDA: {{ avgkda }}</p>
+    <p>よく使うチャンピオン: {{ mostplayed }}</p>
+  </div>
+
+</div>
+
+  <h3>最近の試合</h3>
+
+  {% for match in matches %}
+    <div class="card {% if match.win %}win{% else %}lose{% endif %}">
+      <div class="match-row">
+        <div>
+          <strong class="{% if match.win %}win-text{% else %}lose-text{% endif %}">
+          {% if match.win %}
+            Win
+          {% else %}
+            Lose
+          {% endif %}
+          </strong>
+        </div>
+        <div>
+          <div class="champion">
+           <img src="{{ match.champion_img }}" alt="{{ match.champion }}">
+           <span>{{ match.champion }}</span>
+          </div>
+        </div>
+        <div>
+          <span>{{match["kills"]}}</span>
+          <span>/</span>
+          <span>{{match["deaths"]}}</span>
+          <span>/</span>
+          <span>{{match["assists"]}}</span>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+
+</div>
+
+</body>
+</html>
